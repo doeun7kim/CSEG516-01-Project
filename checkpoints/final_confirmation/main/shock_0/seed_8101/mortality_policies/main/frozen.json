@@ -2,7 +2,7 @@
   "slurm_job_id": "117264",
   "bins": 81,
   "policy_sha256": "c37d9e738b43edadf8c8f69e696cd2e507efc852cab5c706fbed919dc8782743",
-  "world_sha256": "2f786d76bd75ee9e5611998a8bced51b836168d817d69a2592780ece38df65e2",
+  "world_sha256": "888a5ffda7dfb744f9df807fc2bbb1dab0f599cae52d4c5221f4628f3ee69134",
   "true_evaluation_done": false,
   "diagnostics": {
     "main": {

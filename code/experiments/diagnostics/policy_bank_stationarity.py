@@ -8,7 +8,7 @@ assert os.environ.get('SLURM_JOB_ID'), 'Execute through Slurm'
 import argparse,json,joblib
 import numpy as np
 import pandas as pd
-from v3_common import ROOT,stamp,digest,write_json
+from experiment_utils import ROOT,stamp,digest,write_json
 
 REPORT=ROOT/'reports/mortality_policy_bank_optimizer'
 RESULT=ROOT/'results/mortality_policy_bank_optimizer'
@@ -42,10 +42,10 @@ def checks():
 
 
 def run(index):
-    from anchor10_common import spec
-    from anchor18_common import folder,base_inputs,require_previous
-    from anchor18_model import PolicyBankWorld
-    from anchor12_develop import observed
+    from ensemble_case_data import spec
+    from policy_bank_inputs import folder,base_inputs,require_previous
+    from policy_bank_model import PolicyBankWorld
+    from latent_refinement_experiments import observed
     from uc_latent import split_episodes
     from mortality_policy_bank_analysis import check_closed
     closed=check_closed();sources,_,base_sources=require_previous()

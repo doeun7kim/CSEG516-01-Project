@@ -73,8 +73,8 @@ def main():
     assert (outcomes.data_generation_seed == 1000*outcomes.log_seed + 1).all()
     sys.path.insert(0, str(ROOT/'runtime/sequential_insulin/scripts'))
     from sepsis_core import A, S, FEATURES
-    from anchor7_memory import CausalMemoryPlanner
-    from anchor7_policy import construct
+    from belief_memory import CausalMemoryPlanner
+    from policy_construction import construct
     assert (A, S, FEATURES.shape) == (8, 720, (720, 7))
     assert callable(construct) and hasattr(CausalMemoryPlanner, 'update_index')
     print(json.dumps(dict(python_sources_parsed=parsed, identical_module_copies=mirrored,

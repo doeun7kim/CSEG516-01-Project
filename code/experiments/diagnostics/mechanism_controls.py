@@ -9,14 +9,14 @@ import numpy as np
 from scipy import sparse
 from uc_latent import LatentWorld
 from uc_blocks import BlockWorld, fit_initialized
-from anchor6_graph import GraphWorld
-from anchor7_logger_model import StructuredLoggerWorld
-from anchor7_initial_model import SparseInitialWorld
-from anchor7_memory import CausalMemoryPlanner
-from anchor7_latent_eval import FittedLatentEvaluator
-from anchor4_core import sepsis_models
-from anchor6_core import SparseModels
-from anchor7_policy import construct
+from sparse_transition_model import GraphWorld
+from behavior_policy_model import StructuredLoggerWorld
+from initial_state_model import SparseInitialWorld
+from belief_memory import CausalMemoryPlanner
+from fitted_model_evaluation import FittedLatentEvaluator
+from model_ensemble import sepsis_models
+from sparse_planning import SparseModels
+from policy_construction import construct
 from sepsis_core import S, A
 
 

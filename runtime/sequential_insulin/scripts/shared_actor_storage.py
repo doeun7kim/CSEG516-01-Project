@@ -9,13 +9,13 @@ assert os.environ.get('SLURM_JOB_ID'), 'Execute through Slurm'
 import gc,hashlib,json,joblib
 import numpy as np
 import pandas as pd
-from anchor20_core import ObservedModelMemoryActor
-from anchor9_actor import ObservedMemoryActor
-from anchor20_audit import actor_arrays
-from anchor21_common import require_archive
-from anchor20_common import CONFIGS
-from anchor10_common import spec
-from v3_common import ROOT,digest,stamp,write_json
+from memory_optimization_core import ObservedModelMemoryActor
+from observed_memory_actor import ObservedMemoryActor
+from memory_optimization_audit import actor_arrays
+from expanded_evaluation_inputs import require_archive
+from memory_optimization_inputs import CONFIGS
+from ensemble_case_data import spec
+from experiment_utils import ROOT,digest,stamp,write_json
 
 CLASSES={c.__name__:c for c in [ObservedModelMemoryActor,ObservedMemoryActor]}
 REPORT=ROOT/'reports/mortality_actor_storage'

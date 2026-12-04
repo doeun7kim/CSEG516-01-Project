@@ -5,15 +5,15 @@ import argparse,json,math,time,joblib
 import numpy as np
 import pandas as pd
 from scipy.special import logsumexp
-from v3_common import ROOT,stamp,digest,write_json
-from anchor14_event_model import safe_log
+from experiment_utils import ROOT,stamp,digest,write_json
+from terminal_event_model import safe_log
 
 REPORT=ROOT/'reports/mortality_separated_risk_analysis'
 RESULT=ROOT/'results/mortality_separated_risk_analysis'
 
 
 def check_closed():
-    from anchor19_common import require_previous
+    from separated_risk_inputs import require_previous
     require_previous();out=ROOT/'reports/anchor19'
     manifest=json.loads((out/'report_manifest.json').read_text());bundle=json.loads((out/'final_bundle_audit.json').read_text())
     assert bundle['all_passed']
@@ -88,9 +88,9 @@ def checks():
 
 
 def run(index):
-    from anchor10_common import spec
-    from anchor19_common import folder
-    from anchor12_develop import observed
+    from ensemble_case_data import spec
+    from separated_risk_inputs import folder
+    from latent_refinement_experiments import observed
     closed=check_closed();check=json.loads((REPORT/'implementation_checks.json').read_text())
     assert check['all_passed'] and check['source_sha256']==digest(__file__)
     c=spec(index,5);out=RESULT/c['profile']/c['suffix'];out.mkdir(parents=True,exist_ok=True)
@@ -138,7 +138,7 @@ def run(index):
 
 
 def summary():
-    from anchor10_common import spec
+    from ensemble_case_data import spec
     closed=check_closed();parts=[];inputs=[]
     for index in range(25):
         c=spec(index,5);path=RESULT/c['profile']/c['suffix'];meta=json.loads((path/'completed.json').read_text())
@@ -171,7 +171,7 @@ def summary():
     content+='<h2>다음 모델에 주는 제약</h2><p>사건 정규화 분리의 구현이 정확하더라도 fixed posterior, 제한된 사건 특징, 기준 정책과 새 정책의 가치 차이는 남는다. 따라서 동일 자료의 우도 개선만으로 사망률 개선을 선언할 수 없다. 후속 개발은 관측 자료로 학습할 수 있는 잠재 모형·구조 및 결정 관련 오차를 검토해야 하며, 이번 oracle posterior를 배포 모델의 입력으로 사용할 수는 없다.</p>'
     content+='<p><a href="../anchor19/RESULTS_KO.html">네 모델의 전체 성능</a> · <a href="../anchor19/THEORY_KO.html">사건·후속 위험 분리 이론</a> · <a href="implementation_checks.json">독립 계산 검증</a> · <a href="posterior_diagnostic_n5.csv">전체 진단</a> · <a href="posterior_policy_join_n5.csv">정책 오차와 연결한 표</a></p></html>'
     (REPORT/'RESULTS_KO.html').write_text(content)
-    from anchor10_audit import Links
+    from ensemble_artifact_audit import Links
     parser=Links();parser.feed(content)
     for link in parser.links:assert (REPORT/link.split('#')[0]).exists()
     assert check_closed()==closed

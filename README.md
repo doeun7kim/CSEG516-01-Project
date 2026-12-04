@@ -18,6 +18,19 @@ The implementation combines:
 
 Policy improvement is monotone in the fixed fitted model under exact evaluation. Performance in the simulator also depends on estimation error.
 
+### Main implementation
+
+| Module | Responsibility |
+|---|---|
+| [patient_model.py](code/main_model/patient_model.py) | Assemble the fitted patient-model variants. |
+| [sparse_transition_model.py](code/main_model/sparse_transition_model.py) | Select and fit sparse transition predictors. |
+| [behavior_policy_model.py](code/main_model/behavior_policy_model.py) | Estimate the historical treatment-selection rule. |
+| [initial_state_model.py](code/main_model/initial_state_model.py) | Estimate the initial patient-state distribution. |
+| [belief_memory.py](code/main_model/belief_memory.py) | Represent and update finite belief memory. |
+| [policy_improvement.py](code/main_model/policy_improvement.py) | Improve actions using joint occupancies. |
+| [policy_construction.py](code/main_model/policy_construction.py) | Construct the mortality policy and component controls. |
+| [policy_evaluation.py](code/main_model/policy_evaluation.py) | Compute outcomes by probability propagation. |
+
 ## Repository structure
 
 ```text
@@ -231,17 +244,17 @@ python tools/finalize_study.py check
 | Sepsis benchmark | `sepsis_core.py` | Public kernel/state definitions from [Kausik et al.](https://proceedings.mlr.press/v238/kausik24a.html), [off-policy code](https://github.com/hetankevin/off-policy); simulator origin [Oberst and Sontag](https://proceedings.mlr.press/v97/oberst19a.html). Project logging and evaluation utilities. |
 | BC / constant policy | `sepsis_core.py`, mortality baseline scripts | Behavior cloning and tuned constant actions are control procedures, not new-paper reproductions. |
 | FQI | `sepsis_core.py`, recurrent baseline scripts | Finite-state/recurrent fitted Q iteration; foundational reference [Ernst et al.](https://www.jmlr.org/papers/v6/ernst05a.html). The original tree learner is not reproduced. |
-| CQL | `sepsis_core.py`, `uc_latent.py`, `anchor7_mortality_baselines.py` | Finite-state penalized updates and mortality variants inspired by [Kumar et al.](https://arxiv.org/abs/2006.04779). |
-| RFQI | `sepsis_core.py`, `anchor7_mortality_baselines.py` | Robust Bellman adaptation of [Bruns-Smith and Zhou](https://arxiv.org/abs/2302.00662). Their confounder assumptions differ from persistent confounding; their guarantees are not transferred automatically. |
-| KL-DRO / latent-KL | `baseline5_study.py`, `anchor7_mortality_baselines.py` | Finite-state KL-robust controls; [Robust-RL-Sum](https://github.com/Laixishi/Robust-RL-Sum) is an algorithm/source reference, not a native pipeline reproduction. |
-| Kausik EM | `v3_kausik.py`, `run_official_uc_em.py` | Calls external `off-policy/mcmix/emalg.py`. Soft-prior, numerical-stability, and Numba-cache changes are documented in the wrapper. Not the whole [paper](https://proceedings.mlr.press/v238/kausik24a.html) pipeline. |
-| Delphic | `v3_delphic.py`, `run_delphic_variational.py` | Project variational-world and finite-horizon adaptation of [Pace et al.](https://arxiv.org/abs/2306.01157). |
-| CAPS | `anchor7_caps_mortality.py`, `anchor7_constrained_baselines.py` | Finite-action switching from [Chemingui et al.](https://arxiv.org/abs/2412.18946); [code](https://github.com/yassineCh/CAPS). The native continuous-action DSRL pipeline is not run. Matched CAPS shares the SL-MPI world, memory, and candidate library. |
-| Causal-DQN | `anchor6_causal_dqn.py`, `anchor7_mortality_neural.py` | Observed-history/discrete-action adaptation of [Li et al.](https://arxiv.org/abs/2510.21110); [code](https://github.com/CausalAILab/Confounding-Robust-Deep-Reinforcement-Learning). Not an Atari reproduction. |
-| CFQL-inspired | `baseline5_study.py` and grid scripts | Finite-action comparator inspired by [Li et al.](https://arxiv.org/abs/2602.02847); [code](https://github.com/CausalAILab/Causal-Flow-Q-Learning-for-Robust-Offline-Reinforcement-Learning). Does not implement the full continuous-action flow policy. |
-| IQL / RNN-FQI | `three_recurrent.py`, `anchor7_mortality_neural.py` | Project PyTorch recurrent implementations; IQL reference [Kostrikov et al.](https://arxiv.org/abs/2110.06169), [code](https://github.com/ikostrikov/implicit_q_learning). |
-| Sparse structure ideas | `anchor6_graph.py` | Inspiration from [BECAUSE](https://arxiv.org/abs/2407.10967); no reproduction of its bilinear identification algorithm and no final BECAUSE baseline. |
-| Anchored controllers | Anchor experiment modules | Internal controls, including the return-focused sparse anchor. |
+| CQL | `sepsis_core.py`, `uc_latent.py`, `mortality_baselines.py` | Finite-state penalized updates and mortality variants inspired by [Kumar et al.](https://arxiv.org/abs/2006.04779). |
+| RFQI | `sepsis_core.py`, `mortality_baselines.py` | Robust Bellman adaptation of [Bruns-Smith and Zhou](https://arxiv.org/abs/2302.00662). Their confounder assumptions differ from persistent confounding; their guarantees are not transferred automatically. |
+| KL-DRO / latent-KL | `baseline_comparison.py`, `mortality_baselines.py` | Finite-state KL-robust controls; [Robust-RL-Sum](https://github.com/Laixishi/Robust-RL-Sum) is an algorithm/source reference, not a native pipeline reproduction. |
+| Kausik EM | `kausik_em.py`, `run_official_uc_em.py` | Calls external `off-policy/mcmix/emalg.py`. Soft-prior, numerical-stability, and Numba-cache changes are documented in the wrapper. Not the whole [paper](https://proceedings.mlr.press/v238/kausik24a.html) pipeline. |
+| Delphic | `delphic_world_models.py`, `run_delphic_variational.py` | Project variational-world and finite-horizon adaptation of [Pace et al.](https://arxiv.org/abs/2306.01157). |
+| CAPS | `caps_mortality.py`, `constrained_baselines.py` | Finite-action switching from [Chemingui et al.](https://arxiv.org/abs/2412.18946); [code](https://github.com/yassineCh/CAPS). The native continuous-action DSRL pipeline is not run. Matched CAPS shares the SL-MPI world, memory, and candidate library. |
+| Causal-DQN | `causal_dqn.py`, `mortality_neural.py` | Observed-history/discrete-action adaptation of [Li et al.](https://arxiv.org/abs/2510.21110); [code](https://github.com/CausalAILab/Confounding-Robust-Deep-Reinforcement-Learning). Not an Atari reproduction. |
+| CFQL-inspired | `baseline_comparison.py` and grid scripts | Finite-action comparator inspired by [Li et al.](https://arxiv.org/abs/2602.02847); [code](https://github.com/CausalAILab/Causal-Flow-Q-Learning-for-Robust-Offline-Reinforcement-Learning). Does not implement the full continuous-action flow policy. |
+| IQL / RNN-FQI | `three_recurrent.py`, `mortality_neural.py` | Project PyTorch recurrent implementations; IQL reference [Kostrikov et al.](https://arxiv.org/abs/2110.06169), [code](https://github.com/ikostrikov/implicit_q_learning). |
+| Sparse structure ideas | `sparse_transition_model.py` | Inspiration from [BECAUSE](https://arxiv.org/abs/2407.10967); no reproduction of its bilinear identification algorithm and no final BECAUSE baseline. |
+| Anchored controllers | Reference-policy control modules | Internal controls, including the return-focused sparse anchor. |
 | Matched mechanism controls | `code/experiments/diagnostics/mechanism_controls.py` | Project-written single-type, response-only fitting, current-state controller, and deployment-filter controls. These are diagnostics of SL-MPI components. |
 
 [third_party/SOURCES.csv](third_party/SOURCES.csv) records upstream URLs, revisions, and use. Its checkout paths identify optional external dependencies. Only the two benchmark Git LFS pointers are bundled under those paths.

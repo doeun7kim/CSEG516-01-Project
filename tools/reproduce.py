@@ -98,13 +98,13 @@ def fit(data, seed, output):
     """Fit from observed episodes only, with the selected main configuration."""
     from uc_latent import LatentWorld, split_episodes
     from uc_blocks import BlockWorld, observed_summary_initializations, fit_initialized
-    from anchor6_agent import fit_graph
-    from anchor7_model import WorldFactory
-    from anchor7_memory import CausalMemoryPlanner
-    from anchor4_core import sepsis_models
-    from anchor6_core import SparseModels
-    from anchor7_latent_eval import FittedLatentEvaluator
-    from anchor7_policy import construct
+    from sparse_model_fitting import fit_graph
+    from patient_model import WorldFactory
+    from belief_memory import CausalMemoryPlanner
+    from model_ensemble import sepsis_models
+    from sparse_planning import SparseModels
+    from fitted_model_evaluation import FittedLatentEvaluator
+    from policy_construction import construct
 
     n = len(data['initial_s']); split = int(.8 * n)
     train = split_episodes(data, 0, split)
@@ -155,8 +155,8 @@ def fit(data, seed, output):
 
 
 def evaluate(args):
-    from anchor7_memory import CausalMemoryPlanner
-    from anchor7_evaluation import JointBatchEvaluator
+    from belief_memory import CausalMemoryPlanner
+    from policy_evaluation import JointBatchEvaluator
     folder = args.checkpoint
     if folder is None:
         folder = ROOT / 'checkpoints/final_confirmation' / args.profile / f'shock_{args.rho:g}' / f'seed_{args.seed}' / 'mortality_policies/main'

@@ -4,9 +4,9 @@ assert os.environ.get('SLURM_JOB_ID'), 'Execute through Slurm'
 import json
 import numpy as np
 import pandas as pd
-from v3_common import ROOT,stamp,digest,write_json
-from anchor18_common import require_previous,folder
-from anchor10_common import spec
+from experiment_utils import ROOT,stamp,digest,write_json
+from policy_bank_inputs import require_previous,folder
+from ensemble_case_data import spec
 
 
 def check_closed():
@@ -137,7 +137,7 @@ def main():
     content+='<p><a href="../anchor18/MORTALITY_DECISION_KO.html">전체 결론</a> · <a href="../anchor18/RESULTS_KO.html">모든 checkpoint와 비교</a> · <a href="../anchor18/THEORY_KO.html">이론과 한계</a> · <a href="../anchor18/final_integrity_audit.json">재현성 검증</a> · <a href="../anchor7/RESULTS_KO.html">기존 독립 확인</a></p></html>'
     (out/'RESULTS_KO.html').write_text(content)
     assert check_closed()==before
-    from anchor10_audit import Links
+    from ensemble_artifact_audit import Links
     parser=Links();parser.feed(content)
     for link in parser.links:assert (out/link).exists(),link
     write_json(out/'final_integrity.json',stamp(all_passed=True,source_sha256=digest(__file__),closed_anchor18_unchanged=True,
