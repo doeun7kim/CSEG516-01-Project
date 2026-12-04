@@ -1,0 +1,8 @@
+{
+  "instances": 500,
+  "persistent_types": 2,
+  "memory_values": 3,
+  "horizon": 5,
+  "maximum_error_minus_bound": -0.022007267096192544,
+  "all_checks_passed": true
+}

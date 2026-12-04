@@ -1,0 +1,22 @@
+{
+  "independent_datasets_per_condition": 20,
+  "learning_repetitions": 3,
+  "main_fit_configurations": 300,
+  "primary_tests": 175,
+  "multiplicity_family": 260,
+  "primary_passes": 168,
+  "primary_inferior": 0,
+  "primary_sensitivity_passes": 168,
+  "ablation_passes": 14,
+  "alpha": 0.00625,
+  "analysis_unit": "Mean of three learning seeds within each dataset.",
+  "input_sha256": {
+    "experiments/reliability/mortality_confirmation_raw.csv": "c3d42bf69c0c0a21b83dc12e5e6f40e7ac7e6f4512d875391215b4c53def65c5",
+    "experiments/reliability/mortality_confirmation_tests.csv": "df268804f337ae2a8524dc2b04cc87f9ff598d9faf4baec01d12b79c0b41f815",
+    "experiments/mechanisms/dataset_outcomes.csv": "78c3886380dc5f6bea0ea13a739b05e6c2cb50f8cf50e9393e170607e52741e5",
+    "experiments/mechanisms/paired_tests.csv": "ef77e498a1a753886f610efbca0a137f5bac30e3df0e19aa5bf7321571f68ee1"
+  },
+  "paired_intervals_verified": 260,
+  "independent_holm_stepdown_verified": true,
+  "single_comparison_family": true
+}

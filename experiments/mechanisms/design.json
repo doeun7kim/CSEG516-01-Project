@@ -1,0 +1,90 @@
+{
+  "conditions": [
+    [
+      "main",
+      0.0
+    ],
+    [
+      "main",
+      0.1
+    ],
+    [
+      "main",
+      0.3
+    ],
+    [
+      "external",
+      0.1
+    ],
+    [
+      "external",
+      0.3
+    ]
+  ],
+  "datasets_per_condition": 20,
+  "learning_repetitions": 3,
+  "learning_seed_rule": "log_id + 100000 * repetition",
+  "episodes": 20000,
+  "split": [
+    16000,
+    4000
+  ],
+  "horizon": 20,
+  "bins": 81,
+  "sweeps": 3,
+  "alpha": 0.003125,
+  "comparisons": [
+    [
+      "single_type",
+      "main",
+      "mechanism"
+    ],
+    [
+      "response_only",
+      "main",
+      "mechanism"
+    ],
+    [
+      "reactive",
+      "main",
+      "mechanism"
+    ],
+    [
+      "historical_filter",
+      "main",
+      "mechanism"
+    ],
+    [
+      "main",
+      "matched_16k",
+      "fitting_budget"
+    ],
+    [
+      "mortality_iql",
+      "matched_16k",
+      "fitting_budget"
+    ],
+    [
+      "mortality_rnn_fqi",
+      "matched_16k",
+      "fitting_budget"
+    ],
+    [
+      "mortality_causal_dqn",
+      "matched_16k",
+      "fitting_budget"
+    ]
+  ],
+  "comparison_count": 40,
+  "initialization": "Same seven random structures and observed-summary multistarts as the main estimator.",
+  "fitting_budget": "Keep structure selection on 16k/4k records; retain 30 final graph, 50 logger and 10 initial updates using 16k training records.",
+  "historical_filter": "Keep the learned action table fixed and change only the deployment filter.",
+  "single_type": "One fitted population component, with the same block and sparse-parent candidate families.",
+  "statistical_unit": "Dataset mean over three learning seeds. Paired tests use 20 dataset means.",
+  "interpretation": "Fixed diagnostic follow-up on the existing datasets, without selecting a new main model.",
+  "no_outcome_based_extension": true,
+  "source_data_sha256": "48725214b583e3c75f1b31c3829f7de1ad3cfa909a973efe38bd6886d5e7f212",
+  "reliability_design_sha256": "63dfe120af2a7ec4bd5f75e19d2d863b15d1d6425cb761b40a1709234912353c",
+  "runner_sha256": "97a8e7fc8d46da53d8065f90346b9f90829f65b0d55c8dc35e4b81518999fc72",
+  "controls_sha256": "f435350601f23a4270af9b356f36c0bb2ee8ccc78daa6c61eda8ee7a6c1dce1a"
+}

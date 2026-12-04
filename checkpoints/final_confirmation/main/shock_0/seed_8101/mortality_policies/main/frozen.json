@@ -1,0 +1,94 @@
+{
+  "slurm_job_id": "117264",
+  "bins": 81,
+  "policy_sha256": "c37d9e738b43edadf8c8f69e696cd2e507efc852cab5c706fbed919dc8782743",
+  "world_sha256": "2f786d76bd75ee9e5611998a8bced51b836168d817d69a2592780ece38df65e2",
+  "true_evaluation_done": false,
+  "diagnostics": {
+    "main": {
+      "fitted_reward_change": 4.599359088031107e-13,
+      "fitted_death_change": -4.599359088031107e-13,
+      "fitted_objective_change": 4.599359088031107e-13,
+      "credit": 0.0,
+      "changed_fraction": 5.7441700960219476e-05,
+      "guarantee": "Initial-distribution monotonicity in supplied persistent fitted world only"
+    },
+    "ablation_belief_planning": {
+      "reused_library_policy": "c0_belief"
+    },
+    "ablation_qmdp": {
+      "reused_library_policy": "c0_qmdp"
+    },
+    "ablation_nominal_guard": [
+      {
+        "changed_fraction": 0.0013657407407407407,
+        "models": [
+          {
+            "reward_change": 1.1336347617140613e-07,
+            "death_change": -1.1336347617140613e-07,
+            "objective_change": 1.1336347617140613e-07
+          },
+          {
+            "reward_change": 8.078806157038598e-09,
+            "death_change": -8.078806157038598e-09,
+            "objective_change": 8.078806157038598e-09
+          }
+        ],
+        "guarantee": "Each supplied fitted persistent/nominal initial distribution only",
+        "credit": 0.0,
+        "margin": 0.0
+      },
+      {
+        "changed_fraction": 0.000569272976680384,
+        "models": [
+          {
+            "reward_change": 7.806255641895632e-18,
+            "death_change": -7.806255641895632e-18,
+            "objective_change": 7.806255641895632e-18
+          },
+          {
+            "reward_change": 2.1545265571631944e-15,
+            "death_change": -2.1545265571631944e-15,
+            "objective_change": 2.1545265571631944e-15
+          }
+        ],
+        "guarantee": "Each supplied fitted persistent/nominal initial distribution only",
+        "credit": 0.0,
+        "margin": 0.0
+      },
+      {
+        "changed_fraction": 0.00022719478737997256,
+        "models": [
+          {
+            "reward_change": 7.806255641895632e-18,
+            "death_change": -7.806255641895632e-18,
+            "objective_change": 7.806255641895632e-18
+          },
+          {
+            "reward_change": 1.5612511283791264e-16,
+            "death_change": -1.5612511283791264e-16,
+            "objective_change": 1.5612511283791264e-16
+          }
+        ],
+        "guarantee": "Each supplied fitted persistent/nominal initial distribution only",
+        "credit": 0.0,
+        "margin": 0.0
+      }
+    ],
+    "ablation_one_sweep": {
+      "fitted_reward_change": 3.634166177133701e-05,
+      "fitted_death_change": -3.634166177133701e-05,
+      "fitted_objective_change": 3.634166177133701e-05,
+      "credit": 0.0,
+      "changed_fraction": 0.0006095679012345679,
+      "guarantee": "Initial-distribution monotonicity in supplied persistent fitted world only"
+    }
+  },
+  "fit": {
+    "configuration": {
+      "logger": "structured",
+      "initial_factor": true
+    }
+  },
+  "memory_kind": "uniform"
+}

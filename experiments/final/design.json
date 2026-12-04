@@ -1,0 +1,134 @@
+{
+  "conditions": [
+    [
+      "main",
+      0.0
+    ],
+    [
+      "main",
+      0.1
+    ],
+    [
+      "main",
+      0.3
+    ],
+    [
+      "external",
+      0.1
+    ],
+    [
+      "external",
+      0.3
+    ]
+  ],
+  "dataset_seeds_per_condition": 20,
+  "learning_repetitions": 3,
+  "learning_seed_rule": "log_id + 100000 * repetition",
+  "data_seed_rule": "1000 * log_id + 1",
+  "episodes": 20000,
+  "training_episodes": 16000,
+  "validation_episodes": 4000,
+  "primary_baselines": [
+    "BC",
+    "FQI",
+    "CQL_tuned",
+    "RFQI_tuned",
+    "backbone_CQL_tuned",
+    "backbone_RFQI_tuned",
+    "QMDP",
+    "belief",
+    "latent_KL_tuned",
+    "KL_DRO_tuned",
+    "CFQL_inspired_tuned",
+    "calibrated_actor_tuned",
+    "CausalBellman_tuned",
+    "RNN_IQL",
+    "RNN_IQL_6000",
+    "causal_dqn",
+    "rnn_fqi",
+    "Delphic_tuned",
+    "Kausik_EM_adaptation",
+    "original_anchor",
+    "adaptive_anchor",
+    "mortality_empirical_RFQI",
+    "mortality_backbone_RFQI",
+    "mortality_empirical_CQL",
+    "mortality_backbone_CQL",
+    "mortality_KL_DRO",
+    "mortality_latent_KL",
+    "mortality_full_parent",
+    "CAPS_mortality",
+    "best_constant",
+    "mortality_iql",
+    "mortality_rnn_fqi",
+    "mortality_causal_dqn",
+    "previous_main",
+    "CAPS_mortality_shared_world"
+  ],
+  "ablations": [
+    "ablation_belief_planning",
+    "ablation_qmdp",
+    "ablation_nominal_guard",
+    "ablation_one_sweep",
+    "ablation_original_world",
+    "ablation_no_logger_restriction",
+    "ablation_no_initial_factor",
+    "ablation_full_parent_operator",
+    "ablation_grid41"
+  ],
+  "horizon": 20,
+  "alpha": 0.00625,
+  "comparison_count": 260,
+  "primary_comparisons": 175,
+  "component_comparisons": 65,
+  "fitting_size_comparisons": 20,
+  "comparisons": [
+    [
+      "single_type",
+      "main",
+      "mechanism"
+    ],
+    [
+      "response_only",
+      "main",
+      "mechanism"
+    ],
+    [
+      "reactive",
+      "main",
+      "mechanism"
+    ],
+    [
+      "historical_filter",
+      "main",
+      "mechanism"
+    ],
+    [
+      "main",
+      "matched_16k",
+      "fitting_budget"
+    ],
+    [
+      "mortality_iql",
+      "matched_16k",
+      "fitting_budget"
+    ],
+    [
+      "mortality_rnn_fqi",
+      "matched_16k",
+      "fitting_budget"
+    ],
+    [
+      "mortality_causal_dqn",
+      "matched_16k",
+      "fitting_budget"
+    ]
+  ],
+  "analysis_unit": "Mean of three learning seeds within each dataset.",
+  "inference": "One Holm family over all 260 paired mortality contrasts.",
+  "intervals": "Pointwise 95% Student-t and Bonferroni simultaneous intervals.",
+  "input_design_sha256": {
+    "experiments/reliability/design.json": "63dfe120af2a7ec4bd5f75e19d2d863b15d1d6425cb761b40a1709234912353c",
+    "experiments/mechanisms/design.json": "cd8f0685459793805ed5fbd4799208da1e69d82823454a14230493cf65b70bd4"
+  }
+}

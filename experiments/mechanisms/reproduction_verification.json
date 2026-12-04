@@ -1,0 +1,10 @@
+{
+  "profile": "main",
+  "rho": 0.0,
+  "log_seed": 8101,
+  "episodes": 20000,
+  "clean_source_directory": true,
+  "retained_checkpoints_used": false,
+  "maximum_absolute_error": 0.0,
+  "verified": true
+}

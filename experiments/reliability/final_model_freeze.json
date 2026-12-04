@@ -1,0 +1,314 @@
+{
+  "slurm_job_id": "117260",
+  "main_configuration": "c0_belief_sweep3",
+  "world_configuration": {
+    "logger": "structured",
+    "initial_factor": true
+  },
+  "memory_kind": "uniform",
+  "candidate": "initial_w1:c0_belief_sweep3",
+  "graph_ablations": {
+    "ablation_belief_planning": "c0_belief",
+    "ablation_qmdp": "c0_qmdp",
+    "ablation_nominal_guard": "c0_anchor_robust3",
+    "ablation_one_sweep": "c0_belief_sweep1"
+  },
+  "world_ablations": {
+    "ablation_original_world": {},
+    "ablation_no_logger_restriction": {
+      "logger": "none",
+      "initial_factor": true
+    },
+    "ablation_no_initial_factor": {
+      "logger": "structured",
+      "initial_factor": false
+    }
+  },
+  "secondary_ablations": [
+    "ablation_belief_planning",
+    "ablation_qmdp",
+    "ablation_nominal_guard",
+    "ablation_one_sweep",
+    "ablation_original_world",
+    "ablation_no_logger_restriction",
+    "ablation_no_initial_factor",
+    "ablation_full_parent_operator",
+    "ablation_grid41"
+  ],
+  "mortality_baselines": {
+    "external:0.1": {
+      "mortality_empirical_RFQI": "empirical_RFQI_c0_g4",
+      "mortality_backbone_RFQI": "backbone_RFQI_c0_g1",
+      "mortality_empirical_CQL": "empirical_CQL_c0.1_a0.1",
+      "mortality_backbone_CQL": "backbone_CQL_c0.1_a0.1",
+      "mortality_KL_DRO": "KL_DRO_c0_r0",
+      "mortality_latent_KL": "latent_KL_c0.03_r0",
+      "full_parent": "c0_belief",
+      "best_constant": "constant_6"
+    },
+    "external:0.3": {
+      "mortality_empirical_RFQI": "empirical_RFQI_c0_g4",
+      "mortality_backbone_RFQI": "backbone_RFQI_c0.1_g2",
+      "mortality_empirical_CQL": "empirical_CQL_c0_a0.1",
+      "mortality_backbone_CQL": "backbone_CQL_c0_a0.1",
+      "mortality_KL_DRO": "KL_DRO_c0_r0",
+      "mortality_latent_KL": "latent_KL_c0.01_r0",
+      "full_parent": "c0_anchor",
+      "best_constant": "constant_6"
+    },
+    "main:0": {
+      "mortality_empirical_RFQI": "empirical_RFQI_c0_g2",
+      "mortality_backbone_RFQI": "backbone_RFQI_c0.01_g1",
+      "mortality_empirical_CQL": "empirical_CQL_c0_a0.1",
+      "mortality_backbone_CQL": "backbone_CQL_c0_a0.1",
+      "mortality_KL_DRO": "KL_DRO_c0.01_r0.003",
+      "mortality_latent_KL": "latent_KL_c0_r0.01",
+      "full_parent": "c0_selected",
+      "best_constant": "constant_6"
+    },
+    "main:0.1": {
+      "mortality_empirical_RFQI": "empirical_RFQI_c0_g4",
+      "mortality_backbone_RFQI": "backbone_RFQI_c0.1_g2",
+      "mortality_empirical_CQL": "empirical_CQL_c0_a0.1",
+      "mortality_backbone_CQL": "backbone_CQL_c0_a0.1",
+      "mortality_KL_DRO": "KL_DRO_c0.1_r0.01",
+      "mortality_latent_KL": "latent_KL_c0.1_r0.01",
+      "full_parent": "c0.03_belief_sweep1",
+      "best_constant": "constant_7"
+    },
+    "main:0.3": {
+      "mortality_empirical_RFQI": "empirical_RFQI_c1_g4",
+      "mortality_backbone_RFQI": "backbone_RFQI_c0.1_g4",
+      "mortality_empirical_CQL": "empirical_CQL_c0_a0.1",
+      "mortality_backbone_CQL": "backbone_CQL_c0_a0.1",
+      "mortality_KL_DRO": "KL_DRO_c0.1_r0",
+      "mortality_latent_KL": "latent_KL_c0.1_r0.03",
+      "full_parent": "c0.1_belief_sweep3",
+      "best_constant": "constant_7"
+    }
+  },
+  "mortality_neural": {
+    "external:0.1": {
+      "iql": {
+        "steps": 6000,
+        "development_name": "iql_death_6000"
+      },
+      "rnn_fqi": {
+        "steps": 2000,
+        "development_name": "rnn_fqi_death_2000"
+      },
+      "causal_dqn": {
+        "steps": 2000,
+        "development_name": "causal_dqn_death_2000"
+      }
+    },
+    "external:0.3": {
+      "iql": {
+        "steps": 2000,
+        "development_name": "iql_death_2000"
+      },
+      "rnn_fqi": {
+        "steps": 6000,
+        "development_name": "rnn_fqi_death_6000"
+      },
+      "causal_dqn": {
+        "steps": 6000,
+        "development_name": "causal_dqn_death_6000"
+      }
+    },
+    "main:0": {
+      "iql": {
+        "steps": 2000,
+        "development_name": "iql_death_2000"
+      },
+      "rnn_fqi": {
+        "steps": 2000,
+        "development_name": "rnn_fqi_death_2000"
+      },
+      "causal_dqn": {
+        "steps": 2000,
+        "development_name": "causal_dqn_death_2000"
+      }
+    },
+    "main:0.1": {
+      "iql": {
+        "steps": 2000,
+        "development_name": "iql_death_2000"
+      },
+      "rnn_fqi": {
+        "steps": 2000,
+        "development_name": "rnn_fqi_death_2000"
+      },
+      "causal_dqn": {
+        "steps": 6000,
+        "development_name": "causal_dqn_death_6000"
+      }
+    },
+    "main:0.3": {
+      "iql": {
+        "steps": 2000,
+        "development_name": "iql_death_2000"
+      },
+      "rnn_fqi": {
+        "steps": 2000,
+        "development_name": "rnn_fqi_death_2000"
+      },
+      "causal_dqn": {
+        "steps": 6000,
+        "development_name": "causal_dqn_death_6000"
+      }
+    }
+  },
+  "primary_baselines": [
+    "BC",
+    "FQI",
+    "CQL_tuned",
+    "RFQI_tuned",
+    "backbone_CQL_tuned",
+    "backbone_RFQI_tuned",
+    "QMDP",
+    "belief",
+    "latent_KL_tuned",
+    "KL_DRO_tuned",
+    "CFQL_inspired_tuned",
+    "calibrated_actor_tuned",
+    "CausalBellman_tuned",
+    "RNN_IQL",
+    "RNN_IQL_6000",
+    "causal_dqn",
+    "rnn_fqi",
+    "Delphic_tuned",
+    "Kausik_EM_adaptation",
+    "original_anchor",
+    "adaptive_anchor",
+    "mortality_empirical_RFQI",
+    "mortality_backbone_RFQI",
+    "mortality_empirical_CQL",
+    "mortality_backbone_CQL",
+    "mortality_KL_DRO",
+    "mortality_latent_KL",
+    "mortality_full_parent",
+    "CAPS_mortality",
+    "best_constant",
+    "mortality_iql",
+    "mortality_rnn_fqi",
+    "mortality_causal_dqn",
+    "previous_main",
+    "CAPS_mortality_shared_world"
+  ],
+  "matched_caps": "The same fitted world, causal memory, mortality/reward candidate library and zero-cost threshold are supplied to CAPS; this isolates the control rule from representation improvements.",
+  "selection_rule": "One global pipeline: maximize the worst standardized paired mortality improvement over the prespecified strongest CAPS control across five conditions, using complete 20-log historical development only; tie-break by macro mean improvement, then name.",
+  "selection_caveat": "Selected development power is optimistic and is not a significance result. No new evaluation outcomes have been used.",
+  "selection_source_sha256": "d689f31031829381e21af3f112d87b3858822f4ff0f185ae5232e1567a3eae82",
+  "source_raw_sha256": "87657febe1d1738fe6cf5a924a2beae948664cb7cc70666e2621994c55ac5ed9",
+  "fresh_policy_outcomes_used": false,
+  "model_name": "Structured Latent Mortality Policy Improvement (SL-MPI)",
+  "round": 3,
+  "primary_outcome": "20-step mortality probability, lower is better",
+  "alpha": 0.00625,
+  "design_sha256": "a53cfc6cf815c662199926b451d6923f819274c1a5e0174c5dde4fc0637e8017",
+  "selection_sha256": "b68d20b7c4b9dbacc026a75be34a579b1db28d8883a202f40a72bee519bebe6d",
+  "previous_freeze_sha256": "3bd4671ff9866370f58e9dda8b30b8293f66ad148ea3ac5fd0777ad0392946c2",
+  "source_hashes": {
+    "anchor4_agent.py": "914fc6d25fa1cb084c74670c669ab4889ec54ed1293f50ad2b8e30224613c96a",
+    "anchor4_core.py": "cf432857243ce58300d59b098c553be36efa7838eafb4f9307b2d41bcef34d27",
+    "anchor6_agent.py": "a5bc94e8781ae69cabac6a569366128df2a2a4656eaf200a535b57bbcc3b67d6",
+    "anchor6_causal_dqn.py": "ae08cdbb7b404dead9a43c2960ed57cceb93aec863c707ab8badbe737f2f328e",
+    "anchor6_common.py": "26f2ca72a98af098feafd442b353125a84f2eb6802ec62ff6726b6aa4e9a6cfb",
+    "anchor6_core.py": "55924b5f1a9ef09bb7e0384eb3dee43c000d7c3db659b4c089828130d0f664e3",
+    "anchor6_distillation.py": "9fcd9d80fbeab2c2524cb87907ffbf859766cb0b20926da91b5ab77a15d2238e",
+    "anchor6_fresh_build.py": "8116e92db8ba3c7f1d4495619e470c44abe106c473940957d3791890b5eb0fa0",
+    "anchor6_fresh_common.py": "d70464316eb9ac4dc6591e0e09a243932967f20671661128f53ba3f3ff536448",
+    "anchor6_fresh_evaluate.py": "c574091c81dbbd1f40c2349dc70c01120473ea1e8cb8c3815afabd73ba55dc2e",
+    "anchor6_fresh_neural.py": "7c411807c9438bad01969d8332b43e5934d4f4d99c31a0e5af36e55b7789efa3",
+    "anchor6_fresh_old.py": "0375cf422dadcf70e821c6d32ad32dae30bf25d4b92c99dda5ebef81150526f7",
+    "anchor6_graph.py": "9c42fa4c6defeebd1a4feacb7a0939eab3a076351934d68ba806fa9f4bfdece6",
+    "anchor6_planning.py": "54c9d5d224baadf8d2a31b847e0750c2517cbcb84e5df8d932c5965480bffc1c",
+    "anchor7_analyze.py": "f20b63e837404a5e4789c8f9bb6c7c0a05f3b1ed3e274ed16881c9aae9ad9ce9",
+    "anchor7_caps_fit.py": "c60d6230d8e9fb9525cde0431d297f5cd668bc404ce9c0b39974b3b0d5ed6ee9",
+    "anchor7_components_fit.py": "31c3cd71a4379743c4b3e71ce3ace5d4d9c2e6fedb5739a0b43238fe769ce9e7",
+    "anchor7_constrained_baselines.py": "3cfbaf282d0249d5d60367559401e2c304fa7e9bd02c62f77372b90a1415fa21",
+    "anchor7_control_model.py": "e4506e8f8fca37547ed40b48fcdf82f23560af014f89f7ea1771a5c6575cc903",
+    "anchor7_controller.py": "dc94133fcb5c9921be6a89628d97a7bc135fca40c8adc6c271e6f79a5f8498e7",
+    "anchor7_evaluation.py": "944c1be1ceab516efc0ee3d2997028ea4843dbdad39b6f044dba4ac098a6b028",
+    "anchor7_final_selection.py": "d689f31031829381e21af3f112d87b3858822f4ff0f185ae5232e1567a3eae82",
+    "anchor7_freeze.py": "3ad1c26bc53778500312878c9987879bc0a61fbf491b758f24a0e1303d8615ea",
+    "anchor7_fresh_build.py": "9ba58642133c64890d999c07dd6c67b812e80932e72bbc3ce79b402ad5432f52",
+    "anchor7_fresh_common.py": "e2bcbe10848d66ee218541e32503b915fbe9705b0caca115a9d39d4299bb1396",
+    "anchor7_fresh_evaluate.py": "5fec227a55bce52f6a3d829a5262f15e4859622fa1eaa756c47c77a2cbd3a76b",
+    "anchor7_initial_model.py": "0ca0ab024eeff8e4dc964afe46cc82f05554fa44b96a3f1bc4a179387728ac6c",
+    "anchor7_latent_eval.py": "2508871dbab1dcb4fa5a5229f527fff17457c0bd0e7faa918648e271b47cef4a",
+    "anchor7_logger_model.py": "877e47105430328f21bb572afd8504bfc409525937bfb5b8dc58f007d25bb268",
+    "anchor7_memory.py": "e3ebe272a46cef20889527210aaf5d8eb81330c15d263235e5d02db3e5b36585",
+    "anchor7_model.py": "c789b617f1b88c6e0ccd4315653ecd73aeb16f8930122f392eb0b724cb024621",
+    "anchor7_mortality.py": "76e3eb76b5a3e5f4f7aecb593f1bc12e73cfeb62de333ae7d4e9bad2bd52ba63",
+    "anchor7_mortality_baselines.py": "01853073cc457033d752b4712632d5dc22b7a24f5de35d274619c10ea38666b3",
+    "anchor7_mortality_neural.py": "c8fe31b48487b09279675b11c91fb9c98cc258af980e97a6785afadb3eb12d14",
+    "anchor7_mortality_robust.py": "199c8b1740763c8a8ddc25b428d94d35bbf08456a36fc529dca1b95898d1c0e3",
+    "anchor7_neural_fit.py": "cdc012ce0f2543d86cb474434b7071fc955fc780ded4781376327d55809a5e3b",
+    "anchor7_observable_logger.py": "a621dc4af019c308973272689c8c90b22eb3550b1537e648b832c3e542c12ff6",
+    "anchor7_paper_fit.py": "939ed6299e1106d2feedeed3c0b3c594d26f3cff33eccb743a103b903b4e79ca",
+    "anchor7_policy.py": "e6c797a7bcb7d1e5d9b3f87ea66c58657b2c40b3e0b946e89fcba4ce721cb2ca",
+    "anchor7_preserved.py": "49f53c05c00124e6f3ff23aa2def87f3ed0dd843ed0155e7062ef8f3aa928b24",
+    "anchor7_risk.py": "1b6bf726aeb09643a0d32db04ee41c26f32eaefdf829852aa6198b5bc691ef5b",
+    "baseline5_study.py": "0b7916e7dce1d4a3ea2ded8caeccdbc8c06cfc20c239dfdae310f2d04f412f3f",
+    "run_delphic_variational.py": "c15808d1c6ae44c6c829bee05645a1babd7eaa26e83ad456f434662b685f43c3",
+    "run_uc_belief.py": "26375f1e34596d8f8a1a93ea8ee1d812cebbc705856c4eac0a70defe426a7675",
+    "sepsis_core.py": "2a3dd311a4928ac3f8452a5eda0ca1483119cab5a16e140c203723d27d9e0351",
+    "three_common.py": "ce27bb08bd9d1b9eb05b0b67d011da67fd599848072944759b676debe4ddccd3",
+    "three_ensemble.py": "aa29ec0ba7661278d82b5f7b718bcebef34169a7f495e48436e5b40723dfced0",
+    "three_recurrent.py": "918a6f3ad84c1bd421fb0312eb414e86a293bda74c046702470ea53e4b599fe8",
+    "three_tabular.py": "bd240acd87535bddd3b26a93d16437c2396ef637f5e3091ae73c2e677087d0ff",
+    "uc_belief.py": "0e0295e4d9a7cf45f18baa6cfc55eb08d2b80c41f2895ca8ea329a15a2f9c275",
+    "uc_blocks.py": "533d0b944f975c9ba92fece70ead5701c750a446c85db18046f9d195b0c9f8a1",
+    "uc_latent.py": "fe45652739b8cfd6e476f4d90a29a259d7e31c660db35954420588468e38bf17",
+    "v3_common.py": "a320714967e3ed4f483346071139ff127dbabffa83c0b510e8afb21e1805e4c8",
+    "v3_delphic.py": "72caeb8223a10cd4c415592711c3640ab5463b5bcc2e4d8d1c75905c8a57abfb",
+    "v3_kausik.py": "e551c31822a30fdca1f20d78f1085e9bb891fa5d5843fd6134067aecc9bf1b77"
+  },
+  "check_hashes": {
+    "implementation_checks.json": "9fa09113883a3af01dd1897d764bb61e6ddc7964c270ec011299fbf03256da4c",
+    "mortality_implementation_checks.json": "64362f89ae22e2a1bdd7fa3df4d8323bafe05f9da8d6151608d61477e70f50f2",
+    "policy_construction_checks.json": "d062876f368977bcd8b652dc45b027aab921c6131bb2ce6645803d6045851703",
+    "preserved_routing_checks.json": "07834695f2545bdf792e3a412db9af5f49c53c12a805c5a0131c2ae8dd22bb0c",
+    "statistical_checks.json": "a5096f6def73e27fcd2bff78823158aa8f8a68078d4729b6277aafc6f443fac7",
+    "logger_implementation_checks.json": "84bbe59971122611badd6810a75fa682bb01d17c76763407d27b5946b8beaafd",
+    "memory_implementation_checks.json": "5874a99a6e4265abbaa2d4b461ecf435564be8f2259dbc75516d55de2a1318db",
+    "policy_graph_implementation_checks.json": "19b3d3c8ddc303d4afce71a8ee8f97d6e60b56e94ee27f17397c3ce8d0707dea",
+    "observable_logger_checks.json": "1547569d105f3491064d4e4cf7bed122e9e92b95e3c4bf89221bb8844675311c",
+    "control_weighting_checks.json": "fae28436e63e757fab00e59a5d19146cd6d339806f5acdb2f287fa41cba93cd6",
+    "exact_evaluation_checks.json": "f2bc3d3e97582c1ecd97c7d1438071deb533e568c3021571bb1d60ab0a291678",
+    "model_checks/0.json": "404df54899dece3416bcfe20a2934b21618de60771c7dcb06e7169fada220bb9",
+    "model_checks/1.json": "52b586ba051fc721c2d120587996dc459a81dce6c0143ed01fdef5abb8086e69",
+    "model_checks/2.json": "469f72f6e96cd420e09be88be96331f389801788c29287b8fe6e64f5ae6e835f",
+    "model_checks/3.json": "157e89036bbf117e0d93a0f5121a2b4bcda2eee40af35f1d4b209c73805bda17",
+    "model_checks/4.json": "f36907ba805a1d71597deef4228bd1838f054a25395cfcdf2a93af927a13225b",
+    "model_checks/5.json": "291df9b8a7be5377a75b08be7a82c000c6103b63ec17c71323f95a67987914c9",
+    "model_checks/6.json": "8b66f961e708ab6006b77ccdfd8eb58da6624d86ca4a526792830d902b73a6fe",
+    "model_checks/7.json": "eab0a752cfdf5889c8f175c6cf6520f5c829242a0575b480a7b4c07293ecd3e4",
+    "model_checks/8.json": "816923b91bb16dc939bfe05a5cae2b6a1a99d5a4df1c3797ad7ac38be7a86f2c"
+  },
+  "fit_readiness": {
+    "backbone/fit_completed.json": 400,
+    "mortality_components/completed.json": 400,
+    "policies/fit_completed.json": 100,
+    "kausik/fit_completed.json": 100,
+    "delphic/fit_completed.json": 100,
+    "neural/RNN_IQL/fit_completed.json": 100,
+    "neural/rnn_fqi/fit_completed.json": 100,
+    "neural/causal_dqn/fit_completed.json": 100,
+    "mortality_neural/iql/fit_completed.json": 100,
+    "mortality_neural/rnn_fqi/fit_completed.json": 100,
+    "mortality_neural/causal_dqn/fit_completed.json": 100
+  },
+  "fresh_outcomes_at_freeze": 0,
+  "sample_extension_allowed": false,
+  "claim_scope": "Mortality at the fixed 20-step horizon in five prespecified variants of the public Sepsis simulator; reward, discharge, unresolved and H60 are reported. No universal or real-clinical-effect claim.",
+  "scientific_status": "Confirmatory mortality comparison after exploratory development; all failures remain reported.",
+  "assumptions": [
+    "Episode-persistent binary latent state and the specified sparse transition model class.",
+    "A shared epsilon-greedy logger family with latent-specific modal action; epsilon is estimated, not supplied.",
+    "Sparse log-linear initial-state distribution conditional on nonterminal states.",
+    "Deployment uses observed history and the learned causal filter, without behavior likelihood or true latent labels."
+  ]
+}

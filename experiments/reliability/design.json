@@ -1,0 +1,102 @@
+{
+  "conditions": [
+    [
+      "main",
+      0.0
+    ],
+    [
+      "main",
+      0.1
+    ],
+    [
+      "main",
+      0.3
+    ],
+    [
+      "external",
+      0.1
+    ],
+    [
+      "external",
+      0.3
+    ]
+  ],
+  "dataset_seeds_per_condition": 20,
+  "learning_repetitions": 3,
+  "learning_seed_rule": "log_id + 100000 * repetition",
+  "data_seed_rule": "1000 * log_id + 1",
+  "repetitions": [
+    0,
+    1,
+    2
+  ],
+  "dataset_bases": {
+    "main": 8101,
+    "external": 8401
+  },
+  "episodes": 20000,
+  "training_episodes": 16000,
+  "validation_episodes": 4000,
+  "neural_evaluation_episodes": 500000,
+  "evaluation_blocks": 25,
+  "primary_baselines": [
+    "BC",
+    "FQI",
+    "CQL_tuned",
+    "RFQI_tuned",
+    "backbone_CQL_tuned",
+    "backbone_RFQI_tuned",
+    "QMDP",
+    "belief",
+    "latent_KL_tuned",
+    "KL_DRO_tuned",
+    "CFQL_inspired_tuned",
+    "calibrated_actor_tuned",
+    "CausalBellman_tuned",
+    "RNN_IQL",
+    "RNN_IQL_6000",
+    "causal_dqn",
+    "rnn_fqi",
+    "Delphic_tuned",
+    "Kausik_EM_adaptation",
+    "original_anchor",
+    "adaptive_anchor",
+    "mortality_empirical_RFQI",
+    "mortality_backbone_RFQI",
+    "mortality_empirical_CQL",
+    "mortality_backbone_CQL",
+    "mortality_KL_DRO",
+    "mortality_latent_KL",
+    "mortality_full_parent",
+    "CAPS_mortality",
+    "best_constant",
+    "mortality_iql",
+    "mortality_rnn_fqi",
+    "mortality_causal_dqn",
+    "previous_main",
+    "CAPS_mortality_shared_world"
+  ],
+  "ablations": [
+    "ablation_belief_planning",
+    "ablation_qmdp",
+    "ablation_nominal_guard",
+    "ablation_one_sweep",
+    "ablation_original_world",
+    "ablation_no_logger_restriction",
+    "ablation_no_initial_factor",
+    "ablation_full_parent_operator",
+    "ablation_grid41"
+  ],
+  "alpha": 0.00625,
+  "bootstrap_repetitions": 20000,
+  "bootstrap_seed": 170011,
+  "independence_unit": "dataset seed; average three learning repetitions within each dataset",
+  "interval": "Student-t interval across 20 dataset means; paired cluster bootstrap sensitivity",
+  "original_repetition": "Reuse existing first 20 logs as repetition 0; preserve original 80-log evidence",
+  "deterministic_reuse": "Reuse only exactly unchanged fitted distributions or deterministic data-only estimators",
+  "selection": "All algorithms and hyperparameters fixed; report all outcomes and unsuccessful comparisons",
+  "interpretation": "Learning-seed reliability of existing comparisons; includes previously inspected repetition 0",
+  "final_freeze_sha256": "56ee5eacc0da2c5881d25fa26e375d0460f1dd2de10eb8ca6896ce1daab7af48",
+  "previous_freeze_sha256": "aa03fc872afe98af44c2d73722f9bca9d35649d52b7a0d66ef426536ffbd3cc9",
+  "source_data_sha256": "48725214b583e3c75f1b31c3829f7de1ad3cfa909a973efe38bd6886d5e7f212"
+}

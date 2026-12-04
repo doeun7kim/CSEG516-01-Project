@@ -1,0 +1,10 @@
+{
+  "independent_datasets_per_comparison": 20,
+  "learning_repetitions": 3,
+  "comparisons_checked": 220,
+  "metric_intervals_checked": 2750,
+  "complete_balanced_repetitions": true,
+  "cluster_means_verified": true,
+  "paired_intervals_verified": true,
+  "holm_decisions_verified": true
+}
