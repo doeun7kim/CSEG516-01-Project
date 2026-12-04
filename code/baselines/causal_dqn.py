@@ -7,7 +7,6 @@ The known single-terminal reward permits the valid return floor -1, without
 access to hidden U, logging propensities conditional on U, or simulator kernels.
 """
 import os
-assert os.environ.get('SLURM_JOB_ID'), 'Use Slurm'
 import argparse,copy,time
 import numpy as np,pandas as pd,torch
 from torch import nn
@@ -52,6 +51,7 @@ def loss(model,target,batch,mode):
 
 
 def run():
+    assert os.environ.get('SLURM_JOB_ID'), 'Use Slurm'
     p=argparse.ArgumentParser();p.add_argument('--index',type=int);p.add_argument('--count',type=int,default=1);p.add_argument('--steps',type=int,default=6000);args=p.parse_args()
     ix=args.index if args.index is not None else int(os.environ['SLURM_ARRAY_TASK_ID'])
     modes=[('terminal',True),('terminal',False),('fqi',True),('paper_minibatch',True)]

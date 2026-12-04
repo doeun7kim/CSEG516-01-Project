@@ -1,0 +1,61 @@
+{
+  "profile": "main",
+  "rho": 0.0,
+  "log_seed": 8101,
+  "learning_repetition": 0,
+  "horizon": 20,
+  "training_episodes": 16000,
+  "validation_episodes": 4000,
+  "training_reward": "-1 on death, 0 otherwise",
+  "evaluation_batch_size": 20000,
+  "evaluation_seed_base": 97810100,
+  "saved_evaluation_episodes": 500000,
+  "benchmark_arrays_sha256": "e396e2409aa66afbc491c65a4e1963f1cfc7695bebc3ae50193bf6116ed93c53",
+  "checkpoints": {
+    "iql": {
+      "file": "iql.pt",
+      "sha256": "9aa9729b0c9c7f8dc21e5973db49e59126eb3db29b58612907df50d329f888ca",
+      "kind": "iql",
+      "mode": "iql",
+      "recurrent": true,
+      "step": 2000,
+      "training_seed": 8101,
+      "saved_metrics": {
+        "mortality": 0.048234,
+        "discharge": 0.432624,
+        "unresolved": 0.519142,
+        "return": 0.38439
+      }
+    },
+    "rnn_fqi": {
+      "file": "rnn_fqi.pt",
+      "sha256": "8173b57ccbb29ca855b315f5eac9d0ba7215dc8145a75e156cd4dc60c24a3a17",
+      "kind": "rnn_fqi",
+      "mode": "fqi",
+      "recurrent": true,
+      "step": 2000,
+      "training_seed": 8873,
+      "saved_metrics": {
+        "mortality": 0.05958,
+        "discharge": 9.8e-05,
+        "unresolved": 0.940322,
+        "return": -0.059482
+      }
+    },
+    "causal_dqn": {
+      "file": "causal_dqn.pt",
+      "sha256": "2c44e97abdde67812537e6331ec8f70c556fab22c2d9efbd497196b56bef9869",
+      "kind": "causal_dqn",
+      "mode": "terminal",
+      "recurrent": false,
+      "step": 2000,
+      "training_seed": 8873,
+      "saved_metrics": {
+        "mortality": 0.094258,
+        "discharge": 0.43052,
+        "unresolved": 0.475222,
+        "return": 0.336262
+      }
+    }
+  }
+}

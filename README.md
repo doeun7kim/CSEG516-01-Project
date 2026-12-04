@@ -2,7 +2,7 @@
 
 Structured Latent Mortality Policy Improvement (SL-MPI) for offline reinforcement learning under persistent unobserved confounding.
 
-[Overview](#overview) · [Repository structure](#repository-structure) · [Getting started](#getting-started) · [Training](#training) · [Results](#results-and-statistical-verification) · [Sources](#baselines-and-external-code)
+[Overview](#overview) · [Repository structure](#repository-structure) · [Getting started](#getting-started) · [Trained models](#4-download-and-evaluate-neural-baselines) · [Training](#training) · [Results](#results-and-statistical-verification) · [Sources](#baselines-and-external-code)
 
 ## Overview
 
@@ -18,7 +18,7 @@ SL-MPI connects a structured patient model to a controller that uses observed hi
 | Summarize patient history | Update the probability of group membership after each response. Store the updated probability on an 81-value grid so the controller can use a compact history summary. |
 | Improve treatment decisions | Track which patient groups reach each memory and observed-state combination. Use the arriving group proportions in three backward policy-improvement passes targeting 20-step mortality. |
 
-Under exact evaluation in a fixed fitted model, the policy updates cannot increase predicted mortality. The public synthetic Sepsis benchmark measures performance when the learned policy is applied to the simulator. Results include comparisons with alternative algorithms, component ablations, repeated learning seeds, and confidence intervals. Mortality, discharge, and unresolved episodes are reported together to show the consequences of the objective.
+Under exact evaluation in a fixed fitted model, the policy updates cannot increase predicted mortality. The public synthetic Sepsis benchmark supports lower mortality in 168 of 175 configured comparisons. Against each condition's lowest-mortality competitor, SL-MPI has a statistically supported advantage in three of five conditions. The other two comparisons remain inconclusive. Component ablations, repeated learning seeds, and confidence intervals assess the contribution and reliability of the method. Mortality, discharge, and unresolved episodes are reported together to show the consequences of the objective.
 
 ## Repository structure
 
@@ -31,7 +31,7 @@ Under exact evaluation in a fixed fitted model, the policy updates cannot increa
 | [runtime/sequential_insulin/scripts/](runtime/sequential_insulin/scripts/) | Executable module copies used by the reproduction commands |
 | [tools/](tools/) | Data preparation, training, evaluation, and verification entry points |
 | [experiments/](experiments/) | Saved outcomes and statistical analyses, with [comparison results](experiments/final/), [learning-seed results](experiments/reliability/), and [component controls](experiments/mechanisms/) |
-| [checkpoints/](checkpoints/) | One retained main-model checkpoint for quick evaluation |
+| [checkpoints/](checkpoints/) | A main-model checkpoint and three trained neural baseline checkpoints with evaluation settings |
 | [third_party/SOURCES.csv](third_party/SOURCES.csv) | External sources, pinned revisions, and implementation scope |
 
 <details>
@@ -127,6 +127,38 @@ Values above are rounded for display. The command checks the full values with ab
 
 The [example checkpoint](checkpoints/final_confirmation/main/shock_0/seed_8101/mortality_policies/main) contains fitted parameters, the action table, configuration, and integrity digests. Keep all checkpoint files together. To evaluate another condition, train a policy for that condition and pass the resulting checkpoint directory with `--checkpoint`.
 
+### 4. Download and evaluate neural baselines
+
+The repository also includes the trained mortality-focused neural baselines below. Each checkpoint uses profile `main`, `rho=0`, dataset ID `8101`, and the first learning repetition. Each model was fitted on 16,000 episodes, with 4,000 validation episodes. The retained training step is 2,000, as specified by the [study configuration](experiments/final/final_model_freeze.json).
+
+| Trained model | Download | Implementation |
+|---|---|---|
+| Recurrent implicit Q-learning (IQL) | [iql.pt](https://github.com/doeun7kim/CSEG516-01-Project/raw/refs/heads/main/checkpoints/neural/iql.pt) | [HistoryIQL](runtime/sequential_insulin/scripts/three_recurrent.py) |
+| Recurrent fitted Q iteration (RNN-FQI) | [rnn_fqi.pt](https://github.com/doeun7kim/CSEG516-01-Project/raw/refs/heads/main/checkpoints/neural/rnn_fqi.pt) | [CausalQ with the FQI loss](code/baselines/causal_dqn.py) |
+| Causal deep Q-network (Causal-DQN) adaptation | [causal_dqn.pt](https://github.com/doeun7kim/CSEG516-01-Project/raw/refs/heads/main/checkpoints/neural/causal_dqn.pt) | [CausalQ](code/baselines/causal_dqn.py) |
+
+The accompanying [configuration](checkpoints/neural/config.json) records model settings, integrity digests, fixed seeds, and saved evaluation outcomes. A repository clone includes all three weights and the configuration. For individual downloads, keep the files together under `checkpoints/neural/`.
+
+After preparing the benchmark, evaluate one model on 20,000 simulated episodes:
+
+```bash
+python tools/evaluate_neural.py --kind iql
+```
+
+To reproduce the saved evaluation of all three models, use the original 500,000-episode simulation and fixed seed schedule:
+
+```bash
+python tools/evaluate_neural.py --episodes 500000 --verify-saved
+```
+
+| Model | Mortality (%) ↓ | Discharge (%) ↑ | Unresolved (%) |
+|---|---:|---:|---:|
+| IQL | 4.8234 | 43.2624 | 51.9142 |
+| RNN-FQI | 5.9580 | 0.0098 | 94.0322 |
+| Causal-DQN adaptation | 9.4258 | 43.0520 | 47.5222 |
+
+These values describe the representative single-fit checkpoints. Study estimates below average 20 datasets and three learning repetitions per dataset. The evaluator checks weight integrity, loads parameters strictly on CPU, and reports whether the simulation reproduces each saved outcome. A 20,000-episode check has more simulation variation than the full evaluation.
+
 ## Training
 
 ### Fit and evaluate a policy
@@ -218,6 +250,18 @@ Across five benchmark conditions, the study compares SL-MPI with 35 configured c
 | Inconclusive ordering | 7 / 175 |
 | Significantly higher SL-MPI mortality | 0 / 175 |
 
+The strongest configured competitor is identified separately in each condition by its lowest mean mortality. SL-MPI has a supported advantage in three of the five comparisons. The mean mortality reduction ranges from -0.00116 to +0.06676 percentage points, so the closest methods have much smaller differences than the overall comparison count conveys.
+
+| Condition | Lowest-mortality competitor | Mortality reduction (percentage points) | Supported SL-MPI advantage |
+|---|---|---:|---|
+| HR/BP, `rho=0` | CAPS, unrestricted fitted model | +0.00824 | Yes |
+| HR/BP, `rho=0.1` | CAPS, shared model | +0.06676 | Yes |
+| HR/BP, `rho=0.3` | CAPS, shared model | +0.04509 | Yes |
+| O₂/glucose, `rho=0.1` | CAPS, unrestricted fitted model | -0.00116 | Inconclusive |
+| O₂/glucose, `rho=0.3` | CAPS, shared model | +0.00235 | Inconclusive |
+
+Positive reductions mean lower mortality for SL-MPI. [Paired effect estimates and simultaneous confidence intervals](experiments/final/mortality_closest_comparisons.csv) quantify these small differences. Inconclusive comparisons leave the ordering uncertain and do not establish equivalence.
+
 Outcomes are averaged over three learning repetitions within each dataset. Inference uses the resulting 20 independent dataset means per condition. Lower mortality can accompany fewer discharges and more unresolved episodes, so the mortality advantage should be read alongside discharge and unresolved probabilities.
 
 <details>
@@ -301,4 +345,4 @@ The manifest's checkout paths identify optional external dependencies. Only the 
 
 ### Reproduction scope
 
-The standalone commands support main-model training, checkpoint evaluation, and statistical reconstruction. Baseline and ablation source is included for inspection. Running the full baseline study additionally requires the runners' saved fitting artifacts and configurations. The package does not provide a single command for retraining every baseline.
+The standalone commands support main-model training, main-model and neural checkpoint evaluation, and statistical reconstruction. Baseline and ablation source is included for inspection. Running the full baseline study additionally requires the runners' saved fitting artifacts and configurations. The package does not provide a single command for retraining every baseline.
