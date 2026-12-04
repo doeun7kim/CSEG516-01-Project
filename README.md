@@ -2,7 +2,7 @@
 
 Structured Latent Mortality Policy Improvement (SL-MPI) for offline reinforcement learning under persistent unobserved confounding.
 
-[View presentation](Presentation.pdf) · [Download presentation](https://github.com/doeun7kim/CSEG516-01-Project/raw/refs/heads/main/Presentation.pdf)
+[View presentation](presentation.pdf) · [Download presentation](https://github.com/doeun7kim/CSEG516-01-Project/raw/refs/heads/main/presentation.pdf)
 
 [Overview](#overview) · [Repository structure](#repository-structure) · [Getting started](#getting-started) · [Trained models](#4-download-and-evaluate-neural-baselines) · [Training](#training) · [Results](#results-and-statistical-verification) · [Sources](#baselines-and-external-code)
 
@@ -26,7 +26,7 @@ Under exact evaluation in a fixed fitted model, the policy updates cannot increa
 
 | Location | Contents |
 |---|---|
-| [Presentation.pdf](Presentation.pdf) | Project report with the problem, method, implementation, experiments, and conclusions |
+| [presentation.pdf](presentation.pdf) | Project report with the problem, method, implementation, experiments, and conclusions |
 | [code/main_model/](code/main_model/) | Patient-model fitting, belief memory, and mortality policy improvement |
 | [code/baselines/](code/baselines/) | Baseline implementations and paper adaptations |
 | [code/shared/](code/shared/) | Simulator definitions, latent models, and planning utilities |
