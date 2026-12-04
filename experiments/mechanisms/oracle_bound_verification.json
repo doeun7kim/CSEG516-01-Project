@@ -1,0 +1,84 @@
+{
+  "conditions_checked": 5,
+  "grids_checked_per_condition": 4,
+  "achieved_policies_checked": 5,
+  "absolute_tolerance": 1e-10,
+  "all_checks_passed": true,
+  "results": [
+    {
+      "profile": "main",
+      "rho": 0.0,
+      "horizon": 20,
+      "lower_bounds": {
+        "81": 0.006567476806841452,
+        "161": 0.0065682380302981985,
+        "321": 0.0065690595855498616,
+        "641": 0.006569059585549862
+      },
+      "achieved_upper_bound": 0.006569126073825123,
+      "numerical_gap": 6.648827526045675e-08,
+      "matches_saved_bounds": true,
+      "absolute_tolerance": 1e-10
+    },
+    {
+      "profile": "main",
+      "rho": 0.1,
+      "horizon": 20,
+      "lower_bounds": {
+        "81": 0.2953314963653718,
+        "161": 0.29533475323782915,
+        "321": 0.295335934576722,
+        "641": 0.2953361928897361
+      },
+      "achieved_upper_bound": 0.295418864938414,
+      "numerical_gap": 8.26720486779009e-05,
+      "matches_saved_bounds": true,
+      "absolute_tolerance": 1e-10
+    },
+    {
+      "profile": "main",
+      "rho": 0.3,
+      "horizon": 20,
+      "lower_bounds": {
+        "81": 0.4473988268667911,
+        "161": 0.4474023375411153,
+        "321": 0.4474029818186488,
+        "641": 0.44740331749454587
+      },
+      "achieved_upper_bound": 0.44743113268135737,
+      "numerical_gap": 2.7815186811497306e-05,
+      "matches_saved_bounds": true,
+      "absolute_tolerance": 1e-10
+    },
+    {
+      "profile": "external",
+      "rho": 0.1,
+      "horizon": 20,
+      "lower_bounds": {
+        "81": 0.18055726697550456,
+        "161": 0.18055906976831054,
+        "321": 0.1805591223994844,
+        "641": 0.18055916134429476
+      },
+      "achieved_upper_bound": 0.18056066611588517,
+      "numerical_gap": 1.5047715904159542e-06,
+      "matches_saved_bounds": true,
+      "absolute_tolerance": 1e-10
+    },
+    {
+      "profile": "external",
+      "rho": 0.3,
+      "horizon": 20,
+      "lower_bounds": {
+        "81": 0.28145802079422805,
+        "161": 0.28145843362868506,
+        "321": 0.28145850325348987,
+        "641": 0.2814585238347684
+      },
+      "achieved_upper_bound": 0.2814587382439672,
+      "numerical_gap": 2.1440919883985998e-07,
+      "matches_saved_bounds": true,
+      "absolute_tolerance": 1e-10
+    }
+  ]
+}

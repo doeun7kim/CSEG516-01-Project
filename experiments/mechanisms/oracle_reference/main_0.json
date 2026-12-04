@@ -1,0 +1,12 @@
+{
+  "privileged_evaluation_only": true,
+  "not_a_learned_baseline": true,
+  "lower_bounds": {
+    "81": 0.006567476806841452,
+    "161": 0.0065682380302981985,
+    "321": 0.0065690595855498616,
+    "641": 0.006569059585549862
+  },
+  "achieved_upper_bound": 0.006569126073825122,
+  "remaining_numerical_gap": 6.648827525958939e-08
+}

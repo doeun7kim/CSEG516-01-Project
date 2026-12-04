@@ -215,7 +215,7 @@ Use `--output PATH` for a separate training directory. Training protects nonempt
 | `main` | Shift heart rate and blood pressure together | 0, 0.1, 0.3 |
 | `external` | Flip oxygen and shift glucose together | 0.1, 0.3 |
 
-`rho` is the probability of applying the joint transformation. Confounding and action coverage stay fixed. The external profile is a second mechanism family within the same simulator.
+`rho` is the probability of applying the joint transformation. The transformation can change both dependence between vital signs and each variable's marginal category probabilities. Performance differences across `rho` therefore reflect the combined distribution shift. Confounding and behavior-policy exploration stay fixed. The external profile is a second mechanism family within the same simulator.
 
 ```bash
 python tools/reproduce.py train \
@@ -243,6 +243,8 @@ Changing the learning root preserves the generated patient records. A different 
 ## Results and statistical verification
 
 Across five benchmark conditions, the study compares SL-MPI with 35 configured comparators, including adapted algorithms, objective variants, and internal controls. The [fixed analysis design](experiments/final/design.json) specifies the comparisons.
+
+Mortality-focused comparators assess the same primary objective. Methods trained on the original return optimize discharge minus death, so their mortality comparisons describe objective tradeoffs. The 16,000-episode control matches fitting size with the neural baselines. Architectures, computation, and tuning budgets remain method-specific.
 
 | Algorithm-comparison outcome | Comparisons |
 |---|---:|
@@ -277,6 +279,26 @@ Outcomes are averaged over three learning repetitions within each dataset. Infer
 All 260 paired tests use a single Holm correction family with threshold `0.00625`. A supported mortality advantage requires a positive mean mortality reduction and a Holm-adjusted p-value below that threshold. Pointwise 95% Student-t confidence intervals use the 20 dataset means. Saved sensitivity results include paired cluster bootstrap, sign-flip, and Wilcoxon tests.
 
 </details>
+
+### Known-model mortality reference
+
+The [oracle gap table](experiments/final/oracle_gap.csv) compares the learned mean mortality with the optimum achievable when the response model is known and treatments still depend on observed history. The oracle knows the simulator's transition probabilities, type prior, and initial-state distributions. It infers each patient's hidden type from observations.
+
+The computation brackets the optimal 20-step mortality, $D^\star$, between a lower bound $L$ and an achieved upper bound $B$:
+
+1. For a fixed future decision rule, mortality is affine in the probability of the binary patient type. Minimizing over rules gives a concave optimal mortality function of that belief.
+2. A linear interpolation between adjacent points of a concave function lies below the function. Backward dynamic programming with this interpolation gives a lower bound. The calculation uses 20 decisions and uniform grids of 81, 161, 321, and 641 belief values. The reported lower endpoint uses 641 values.
+3. A feasible controller stores one of 161 belief values and uses three mortality-improvement passes. Exact probability propagation under the true model gives its mortality, the upper bound $B$.
+
+Thus $L\le D^\star\le B$. For reported mean mortality $\overline D$, the excess above the optimum lies in $[\overline D-B,\overline D-L]$. These brackets describe numerical approximation of the optimum. Confidence intervals over training datasets address sampling uncertainty separately.
+
+After benchmark preparation, recompute all five conditions:
+
+```bash
+python tools/check_oracle_bounds.py
+```
+
+For one condition, add `--index 0` through `--index 4`, following the order of the condition table. The command checks all four grid resolutions and the achieved policy mortality against the [retained reference values](experiments/mechanisms/oracle_reference/), with absolute tolerance `1e-10`. It also checks concavity, improvement under grid refinement, and lower-bound ordering. The [verification results](experiments/mechanisms/oracle_bound_verification.json) record all five reproduced brackets. Calculations use float64 arithmetic. The reference is used for evaluation only.
 
 ### Verify the package and saved analysis
 
