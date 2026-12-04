@@ -21,3 +21,4 @@ runtime/*/figures/
 runtime/*/models/
 runtime/*/logs/
 runtime/*/vendor/
+!/Presentation.pdf
